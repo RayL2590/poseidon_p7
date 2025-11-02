@@ -1,98 +1,93 @@
 CREATE TABLE bid_list (
-                          BidListId INT(4) NOT NULL AUTO_INCREMENT,
+                          bid_list_id INT(4) NOT NULL AUTO_INCREMENT,
                           account VARCHAR(30) NOT NULL,
                           type VARCHAR(30) NOT NULL,
-                          bidQuantity DECIMAL(10, 2),
-                          askQuantity DECIMAL(10, 2),
+                          bid_quantity DECIMAL(10, 2),
+                          ask_quantity DECIMAL(10, 2),
                           bid DOUBLE,
                           ask DOUBLE,
                           benchmark VARCHAR(125),
-                          bidListDate TIMESTAMP NULL,
+                          bid_list_date TIMESTAMP NULL,
                           commentary VARCHAR(125),
                           security VARCHAR(125),
                           status VARCHAR(10),
                           trader VARCHAR(125),
                           book VARCHAR(125),
-                          creationName VARCHAR(125),
-                          creationDate TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-                          revisionName VARCHAR(125),
-                          revisionDate TIMESTAMP NULL,
-                          dealName VARCHAR(125),
-                          dealType VARCHAR(125),
-                          sourceListId VARCHAR(125),
+                          creation_name VARCHAR(125),
+                          creation_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                          revision_name VARCHAR(125),
+                          revision_date TIMESTAMP NULL,
+                          deal_name VARCHAR(125),
+                          deal_type VARCHAR(125),
+                          source_list_id VARCHAR(125),
                           side VARCHAR(125),
-                          PRIMARY KEY (BidListId)
+                          PRIMARY KEY (bid_list_id)
 );
 
 CREATE TABLE trade (
-                       TradeId INT(4) NOT NULL AUTO_INCREMENT,
+                       trade_id INT(4) NOT NULL AUTO_INCREMENT,
                        account VARCHAR(50) NOT NULL,
                        type VARCHAR(30) NOT NULL,
-                       buyQuantity DOUBLE,
-                       sellQuantity DOUBLE,
-                       buyPrice DOUBLE ,
-                       sellPrice DOUBLE,
-                       tradeDate TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                       buy_quantity DOUBLE,
+                       sell_quantity DOUBLE,
+                       buy_price DOUBLE,
+                       sell_price DOUBLE,
+                       trade_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                        security VARCHAR(125),
                        status VARCHAR(10),
                        trader VARCHAR(125),
                        benchmark VARCHAR(125),
                        book VARCHAR(125),
-                       creationName VARCHAR(125),
-                       creationDate TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-                       revisionName VARCHAR(125),
-                       revisionDate TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-                       dealName VARCHAR(125),
-                       dealType VARCHAR(125),
-                       sourceListId VARCHAR(125),
+                       creation_name VARCHAR(125),
+                       creation_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                       revision_name VARCHAR(125),
+                       revision_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                       deal_name VARCHAR(125),
+                       deal_type VARCHAR(125),
+                       source_list_id VARCHAR(125),
                        side VARCHAR(125),
-
-                       PRIMARY KEY (TradeId)
+                       PRIMARY KEY (trade_id)
 );
 
 CREATE TABLE rating (
-                        Id INT(4) NOT NULL AUTO_INCREMENT,
-                        moodysRating VARCHAR(125),
-                        sandPRating VARCHAR(125),
-                        fitchRating VARCHAR(125),
-                        orderNumber INT,
-                        PRIMARY KEY (Id)
+                        id INT(4) NOT NULL AUTO_INCREMENT,
+                        moodys_rating VARCHAR(125),
+                        sandp_rating VARCHAR(125),
+                        fitch_rating VARCHAR(125),
+                        order_number INT,
+                        PRIMARY KEY (id)
 );
 
 CREATE TABLE curve_point (
-                             Id INT(4) NOT NULL AUTO_INCREMENT,
-                             CurveId INT NOT NULL, -- Added NOT NULL constraint and changed type to INT
-                             asOfDate TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-                             term DOUBLE ,
-                             value DOUBLE ,
-                             creationDate TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-
-                             PRIMARY KEY (Id)
+                             id INT(4) NOT NULL AUTO_INCREMENT,
+                             curve_id INT NOT NULL,
+                             as_of_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                             term DOUBLE,
+                             value DOUBLE,
+                             creation_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                             PRIMARY KEY (id)
 );
 
-CREATE TABLE rule ( -- Renamed table from rule_name to rule
-                      Id INT(4) NOT NULL AUTO_INCREMENT,
+CREATE TABLE rule (
+                      id INT(4) NOT NULL AUTO_INCREMENT,
                       name VARCHAR(125),
                       description VARCHAR(125),
                       json VARCHAR(125),
                       template VARCHAR(512),
-                      sqlStr VARCHAR(125),
-                      sqlPart VARCHAR(125),
-
-                      PRIMARY KEY (Id)
+                      sql_str VARCHAR(125),
+                      sql_part VARCHAR(125),
+                      PRIMARY KEY (id)
 );
 
 CREATE TABLE users (
-                       Id INT(4) NOT NULL AUTO_INCREMENT,
-                       username VARCHAR(125) NOT NULL, -- Ensure username is always provided
-                       password VARCHAR(255) NOT NULL, -- Ensure password is always provided
+                       id INT(4) NOT NULL AUTO_INCREMENT,
+                       username VARCHAR(125) NOT NULL,
+                       password VARCHAR(255) NOT NULL,
                        fullname VARCHAR(255),
-                       role VARCHAR(20) CHECK (role IN ('ADMIN', 'USER')), -- Restrict role to specific values
-
-                       PRIMARY KEY (Id)
+                       role VARCHAR(20) CHECK (role IN ('ADMIN', 'USER')),
+                       PRIMARY KEY (id)
 );
 
--- Updated passwords to meet the validation criteria
 insert into users(fullname, username, password, role)
 values("Administrator", "admin", "$2y$10$AbC12345!@#EfGhIjKlMnOpQrStUvWxYz", "ADMIN");
 
